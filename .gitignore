@@ -1,0 +1,74 @@
+# Data files
+data/raw/*
+data/processed/*
+data/embeddings/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/embeddings/.gitkeep
+*.h5ad
+*.gct
+*.gz
+*.vcf
+*.bam
+*.bai
+*.bed
+*.bigWig
+
+# Models
+models/checkpoints/*
+models/geneformer/*
+!models/checkpoints/.gitkeep
+!models/geneformer/.gitkeep
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Results (keep structure, ignore large outputs)
+results/figures/*
+results/tables/*
+!results/figures/.gitkeep
+!results/tables/.gitkeep
+*.png
+*.pdf
+*.svg
+*.jpg
+*.jpeg
+
+# System
+.DS_Store
+Thumbs.db
+*.log
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Config overrides (keep template)
+configs/local_config.yaml

@@ -1,0 +1,68 @@
+# Main configuration file for splicing-embeddings project
+
+# Data paths
+data:
+  gtex_path: "data/raw/gtex"
+  sc_data_path: "data/raw/tabula_sapiens/TabulaSapiens.h5ad"
+  gencode_path: "data/raw/gencode/gencode.v26.annotation.gtf.gz"
+  embeddings_output: "data/embeddings"
+  processed_output: "data/processed"
+
+# Model configuration
+model:
+  geneformer_path: "models/geneformer"
+  geneformer_name: "ctheodoris/Geneformer"
+  embedding_dim: 512
+  sequence_length: 10000
+  max_genes_per_cell: 2048
+
+# Embedding generation
+embeddings:
+  batch_size: 32
+  device: "cuda"  # or "cpu"
+  aggregation_method: "mean"  # mean, median, or max pooling
+  normalize: true
+
+# Splicing analysis
+splicing:
+  min_junction_reads: 10
+  min_psi_samples: 5
+  psi_threshold: 0.1
+  flank_size: 300  # nucleotides around splice sites
+
+# Training configuration
+training:
+  batch_size: 32
+  learning_rate: 0.0001
+  weight_decay: 0.01
+  epochs: 50
+  val_split: 0.15
+  test_split: 0.15
+  early_stopping_patience: 10
+  checkpoint_dir: "models/checkpoints"
+  log_dir: "results/logs"
+
+# Tissue selection
+tissues:
+  # Start with a diverse subset
+  pilot_tissues:
+    - "Brain - Cortex"
+    - "Muscle - Skeletal"
+    - "Liver"
+    - "Heart - Left Ventricle"
+    - "Whole Blood"
+    - "Lung"
+    - "Skin - Sun Exposed (Lower leg)"
+  
+  # Full GTEx tissue list (uncomment to use all)
+  # all_tissues: true
+
+# Reproducibility
+seed: 42
+num_workers: 4
+
+# Logging
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  save_logs: true
